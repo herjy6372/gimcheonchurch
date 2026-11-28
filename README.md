@@ -10,7 +10,7 @@
 - `app-beta.html` — 성경&찬양 앱 Android 비공개 테스트 신청 (메인 배너에서 새 창으로 열림, 앱 기능 소개와 비교 보기 화면, 신청 내용은 관리자 페이지에서 확인 후 참여 안내 문자 발송)
 - `signup.html` / `login.html` / `member.html` — 교인 회원가입·로그인(아이디 또는 구글)·마이페이지
 - `admin.html` — 관리자 페이지 (회원 승인·등급 관리, 앱 테스트 신청 목록)
-- `firebase-init.js` / `auth-nav.js` — Firebase 초기화, 로그인 상태에 따른 메뉴 표시
+- `firebase-init.js` / `auth-nav.js` — Firebase 초기화, 로그인 상태에 따른 메뉴 표시 (Firebase 웹 SDK 13.4.0을 gstatic CDN에서 불러옴 — 버전을 올릴 때는 모든 HTML·JS의 `firebasejs/버전/` 주소를 함께 바꿈)
 - `firestore.rules` / `storage.rules` — Firebase 보안 규칙 (Firebase 콘솔에 직접 게시)
 - `style.css` / `script.js` — 공통 디자인·스크립트
 - `images/` — 사진·이미지 (연도별 앨범 사진, `history/` 연혁, `pastors/` 목회자, `app/` 성경&찬양 앱 화면, `app_icon.png` 앱 배너 아이콘)
@@ -21,6 +21,7 @@
 ## 업데이트 기록
 - 2026.11.22 — 앱 신청 페이지 기능 목록에 "두 역본 비교 보기" 추가, 비교 보기 화면 스크린샷(`images/app/bible-compare.jpg`) 추가
 - 2026.11.28 — 보안 규칙 수정(아래 보안 규칙의 변경 기록 참고), 앱 신청 페이지 기능 목록에 "파일로 백업 — 로그인 없이 내 악보까지 기기에 저장" 추가, 파일로 백업 화면 스크린샷(`images/app/file-backup.jpg`)을 비교 보기 화면 옆에 나란히 추가
+- 2026.11.29 — Firebase 웹 SDK 10.12.2 → 13.4.0 업데이트 (16곳). 쓰는 함수가 새 버전에 모두 있는지 확인하고, 로컬에서 회원가입·로그인·마이페이지·관리자·앨범·신청 페이지를 열어 오류가 없는지, 설정 읽기·번호 확인 거부·로그인 서버 응답이 정상인지 확인
 
 ## 앱 테스트 신청 운영
 성경&찬양 앱(현재 v1.6.2 · Android 비공개 테스트 · 스토어 카테고리 도서/참고자료)의 테스터는 `app-beta.html`로 모집합니다.

@@ -1,6 +1,6 @@
 // 로그인 상태에 따라 상단 메뉴의 로그인 항목을 갱신
 import { auth, getInactivityRemainingMs } from "./firebase-init.js";
-import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 const el = document.getElementById("navAuth");
 if (el) {

@@ -1,9 +1,9 @@
 // Firebase 초기화 (모듈형 CDN SDK)
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAuth, setPersistence, browserSessionPersistence, signOut }
-  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { getStorage } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+  from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { getStorage } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js";
 
 // 웹 앱 설정값 (공개돼도 안전 — 보안은 로그인 방법 설정 + Firestore 보안 규칙으로 보호)
 const firebaseConfig = {
