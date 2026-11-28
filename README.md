@@ -13,6 +13,7 @@
 - `firebase-init.js` / `auth-nav.js` — Firebase 초기화, 로그인 상태에 따른 메뉴 표시
 - `firestore.rules` / `storage.rules` — Firebase 보안 규칙 (Firebase 콘솔에 직접 게시)
 - `style.css` / `script.js` — 공통 디자인·스크립트
+- `images/` — 사진·이미지 (연도별 앨범 사진, `history/` 연혁, `pastors/` 목회자, `app/` 성경&찬양 앱 화면, `app_icon.png` 앱 배너 아이콘)
 
 ## 보기
 `index.html` 을 웹 브라우저에서 열면 됩니다.
