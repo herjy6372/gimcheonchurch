@@ -22,6 +22,8 @@ service cloud.firestore {
              && exists(/databases/$(database)/documents/phoneNumbers/$(phone))
              && get(/databases/$(database)/documents/phoneNumbers/$(phone)).data.uid == request.auth.uid;
     }
+    // 글 수정·삭제: 관리자·목사는 모든 글, 그 밖에는 쓰기 권한이 있는 본인 글만
+    function canModerate() { return isAdmin() || myRole() == '목사'; }
     function canWritePost(board) {
       return isAdmin() || myRole() == '목사'
              || (board == 'men' && myRole() == '집사' && myGender() == 'M')
@@ -62,11 +64,16 @@ service cloud.firestore {
     }
 
     // 교회소식 (누구나 열람 가능, 쓰기는 관리자·목사·집사)
+    // 수정·삭제는 관리자·목사, 또는 쓰기 권한이 있는 작성자 본인만. 수정할 때 작성자는 바꿀 수 없음
     match /notices/{id} {
       allow read: if true;
       allow create: if signedIn() && canWriteNotice()
                     && request.resource.data.authorUid == request.auth.uid;
-      allow update, delete: if signedIn() && canWriteNotice();
+      allow update: if signedIn()
+                    && (canModerate() || (resource.data.authorUid == request.auth.uid && canWriteNotice()))
+                    && request.resource.data.authorUid == resource.data.authorUid;
+      allow delete: if signedIn()
+                    && (canModerate() || (resource.data.authorUid == request.auth.uid && canWriteNotice()));
     }
 
     // 남전도회·여전도회·청년회 게시판 (열람은 관리자가 승인한 회원만, 쓰기는 직분에 따라 제한)
@@ -74,13 +81,21 @@ service cloud.firestore {
       allow read: if isApproved() || isAdmin();
       allow create: if signedIn() && canWritePost(request.resource.data.board)
                     && request.resource.data.authorUid == request.auth.uid;
-      allow update, delete: if signedIn() && canWritePost(resource.data.board);
+      // 수정·삭제는 관리자·목사, 또는 그 게시판 쓰기 권한이 있는 작성자 본인만.
+      // 수정할 때 게시판과 작성자는 바꿀 수 없음 (다른 게시판으로 옮기기 방지)
+      allow update: if signedIn()
+                    && (canModerate() || (resource.data.authorUid == request.auth.uid && canWritePost(resource.data.board)))
+                    && request.resource.data.board == resource.data.board
+                    && request.resource.data.authorUid == resource.data.authorUid;
+      allow delete: if signedIn()
+                    && (canModerate() || (resource.data.authorUid == request.auth.uid && canWritePost(resource.data.board)));
     }
 
     // 휴대폰 번호 중복 가입 방지용 마커 (소유자 또는 관리자만 해제 가능 — 번호 변경·탈퇴·관리자 수정 시 사용)
     match /phoneNumbers/{phone} {
-      // 문서 하나 존재 확인만 공개 허용. list(전체 목록 조회)는 막아서 번호 전체 유출을 방지.
-      allow get: if true;
+      // 문서 하나 존재 확인은 로그인한 사용자만 (비로그인으로 번호를 하나씩 넣어 가입 여부를 알아내는 것 방지).
+      // list(전체 목록 조회)는 막아서 번호 전체 유출을 방지.
+      allow get: if signedIn();
       allow list: if false;
       allow create: if signedIn() && (request.resource.data.uid == request.auth.uid || isAdmin());
       allow delete: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());

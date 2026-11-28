@@ -148,9 +148,14 @@
   // 휴대폰 번호 중복 가입 방지
   const PHONE_PATTERN = /^01[0-9]{8,9}$/;
   function normalizePhone(v){ return (v||"").replace(/\D/g,""); }
+  // 가입 전 빠른 확인 (로그인 전이라 규칙상 확인이 거부되면 넘어가고, 계정을 만든 뒤 번호 선점 단계에서 다시 걸러냄)
   async function isPhoneTaken(phone){
-    const snap = await getDoc(doc(db,"phoneNumbers",phone));
-    return snap.exists();
+    try{
+      const snap = await getDoc(doc(db,"phoneNumbers",phone));
+      return snap.exists();
+    }catch(e){
+      return false;
+    }
   }
   async function claimPhone(phone, uid){
     await setDoc(doc(db,"phoneNumbers",phone), { uid, createdAt: serverTimestamp() });
