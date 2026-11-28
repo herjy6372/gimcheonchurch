@@ -8,6 +8,7 @@ service firebase.storage {
     function myRole() { return signedIn() ? me().role : null; }
     function myGender() { return signedIn() ? me().gender : null; }
     function isAdmin() { return signedIn() && me().admin == true; }
+    function isApproved() { return signedIn() && me().approved == true; }
     function canWritePost(board) {
       return isAdmin() || myRole() == '목사'
              || (board == 'men' && myRole() == '집사' && myGender() == 'M')
@@ -18,9 +19,9 @@ service firebase.storage {
       return isAdmin() || myRole() == '목사' || myRole() == '집사';
     }
 
-    // 게시판(남전도회/여전도회/청년회) 첨부 이미지
+    // 게시판(남전도회/여전도회/청년회) 첨부 이미지 — 열람은 관리자가 승인한 회원만
     match /posts/{board}/{postKey}/{fileName} {
-      allow read: if signedIn();
+      allow read: if isApproved() || isAdmin();
       allow write: if signedIn() && canWritePost(board)
                    && request.resource.size < 15 * 1024 * 1024
                    && request.resource.contentType.matches('image/.*');

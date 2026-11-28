@@ -95,6 +95,7 @@
             <option value="M">남</option>
             <option value="F">여</option>
           </select>
+          <p class="hint" id="genderHint" style="display:none">성별 변경은 관리자에게 문의해 주세요.</p>
         </div>
         <div class="field">
           <label for="phone">휴대폰 번호</label>
@@ -158,6 +159,8 @@
     $("name").value = currentData.name || user.displayName || "";
     fillBirthSelects($("birthYear"), $("birthMonth"), $("birthDay"), currentData.birth || "");
     $("gender").value = currentData.gender || "";
+    // 성별은 게시판 권한과 연결되어 처음 입력한 뒤에는 관리자만 바꿀 수 있음
+    if(currentData.gender){ $("gender").disabled = true; $("genderHint").style.display = ""; }
     $("phone").value = currentData.phone || "";
 
     if(currentData.admin) $("adminBox").style.display = "";
