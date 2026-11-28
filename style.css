@@ -453,6 +453,9 @@ footer .copy{margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,
 .beta-shot{margin:0 0 18px;text-align:center;}
 .beta-shot img{display:block;margin:0 auto;width:220px;max-width:60%;height:auto;border-radius:18px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.08);}
 .beta-shot figcaption{font-size:.85rem;color:#777;margin-top:6px;}
+.beta-shots{display:flex;justify-content:center;gap:16px;margin:0 0 18px;}
+.beta-shots .beta-shot{margin:0;flex:0 1 180px;}
+.beta-shots .beta-shot img{width:100%;max-width:180px;}
 .beta-notice{background:#fbf0dd;border:1px solid #f0dcb3;border-radius:12px;padding:14px 16px;margin-bottom:18px;}
 .beta-notice strong{color:#8a5d10;}
 .beta-notice p{margin-top:4px;font-size:14px;color:#6b5a3a;}
