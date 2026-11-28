@@ -129,7 +129,8 @@
 
   const $ = (id)=>document.getElementById(id);
   $("logoutBtn").addEventListener("click", ()=>signOut(auth).then(()=>location.href="index.html"));
-  function esc(s){ return (s||"").replace(/[&<>]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+  // 사용자가 입력한 값을 HTML로 넣기 전에 특수문자를 바꾼다 (문자열이 아닌 값이 와도 목록이 깨지지 않게)
+  function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
   function genderLabel(g){ return g==="M"?"남":g==="F"?"여":""; }
   function extraInfo(u){
     const parts=[];
