@@ -541,3 +541,7 @@ footer .copy{margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,
 .ins-box kbd,.ins-now kbd{display:inline-block;font:inherit;font-size:12.5px;font-weight:700;background:#f1efe9;border:1px solid #d9d2c2;border-bottom-width:2px;border-radius:5px;padding:0 6px;}
 .ins-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);}
 .ins-url{word-break:break-all;}
+.beta-closed{text-align:center;align-self:start;}
+.beta-closed-tag{display:inline-block;font-size:12px;font-weight:800;color:#8a5d10;background:#fbf0dd;border:1px solid #f0dcb3;border-radius:999px;padding:3px 12px;margin-bottom:10px;}
+.beta-closed p{font-size:15px;color:var(--ink);margin-top:8px;}
+.beta-closed .btn-full{display:block;margin-top:20px;text-decoration:none;}
