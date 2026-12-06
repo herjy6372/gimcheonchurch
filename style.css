@@ -484,6 +484,9 @@ footer .copy{margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,
 .app-banner-text strong{display:block;margin-top:4px;font-size:18px;color:var(--navy);font-weight:800;letter-spacing:-.3px;}
 .app-banner-text p{margin-top:2px;font-size:14px;color:#55624f;}
 .app-banner-btn{flex:0 0 auto;background:var(--navy);color:#fff;font-weight:800;font-size:14px;border-radius:999px;padding:10px 18px;}
+.app-banner-soon:hover{transform:none;box-shadow:var(--shadow);}
+.app-banner-soon .app-banner-btn{background:#fff;color:#2e7d32;border:1px solid #b9dcae;}
+@media(max-width:600px){.app-banner-soon .app-banner-btn{display:none;}}
 @media(max-width:600px){.app-banner{flex-wrap:wrap;gap:12px;padding:14px 16px;}.app-banner img{width:52px;height:52px;flex-basis:52px;}.app-banner-btn{width:100%;text-align:center;}}
 
 /* ===== 홈 화면·바탕화면에 추가(앱 설치) 안내 ===== */
