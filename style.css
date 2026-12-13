@@ -264,6 +264,11 @@ section.block{padding:74px 0;}
 .thumb img,.lb-img{-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;}
 .event-download-btn{padding:5px 12px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--navy);font-weight:700;font-size:12px;cursor:pointer;font-family:inherit;transition:.2s;white-space:nowrap;}
 .event-download-btn:hover{background:var(--navy);color:#fff;border-color:var(--navy);}
+/* 사진 다운로드는 로그인한 사용자만 — 비로그인 시 다운로드 버튼 숨김 */
+body:not(.signed-in) #downloadAllBtn,body:not(.signed-in) .event-download-btn{display:none;}
+.download-login-hint{text-align:center;font-size:13px;color:var(--muted);margin:10px 0 0;}
+.download-login-hint a{color:var(--navy);font-weight:700;}
+body.signed-in .download-login-hint{display:none;}
 .year-empty{text-align:center;color:var(--muted);padding:26px;font-size:15px;background:var(--white);border:1px dashed var(--line);border-radius:var(--radius);}
 @media(max-width:600px){.thumb-grid{grid-template-columns:repeat(2,1fr);gap:10px;}.event-title strong{font-size:18px;}}
 

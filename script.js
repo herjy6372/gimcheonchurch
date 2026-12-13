@@ -206,6 +206,10 @@ document.addEventListener('DOMContentLoaded',function(){
     function hideProgress(){ downloadProgress.style.display='none'; }
 
     async function downloadZip(thumbs, zipFilename, groupByEvent){
+      if(!document.body.classList.contains('signed-in')){
+        alert('사진 다운로드는 로그인 후 이용하실 수 있습니다.');
+        return;
+      }
       if(typeof JSZip==='undefined'){ alert('다운로드 기능을 불러오지 못했습니다. 새로고침 후 다시 시도해 주세요.'); return; }
       if(!thumbs.length){ alert('다운로드할 사진이 없습니다.'); return; }
       downloadCancelled=false;
