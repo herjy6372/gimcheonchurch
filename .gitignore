@@ -1,2 +1,4 @@
 .DS_Store
 Thumbs.db
+# 앨범 열쇠·원본 사진은 절대 올리지 않음
+*album-key*.txt

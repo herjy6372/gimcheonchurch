@@ -112,11 +112,25 @@ document.addEventListener('DOMContentLoaded',function(){
     var lbPlay=lb.querySelector('.lb-play');
     var items=[], idx=0;
     var playTimer=null, playing=false;
+    // 교인 전용 앨범: 원본은 암호화되어 있어 album-loader.js(window.albumLoader)로 풀어서 보여줌
+    function fullPath(a){ return a.getAttribute('data-full'); }
     function render(){
       var a=items[idx];
-      lbImg.src=a.getAttribute('href');
       lbImg.alt=(a.querySelector('img')||{}).alt||'';
       lbCount.textContent=(idx+1)+' / '+items.length;
+      var path=fullPath(a);
+      if(path && window.albumLoader){
+        var thumb=a.querySelector('img');
+        lbImg.src=(thumb && thumb.getAttribute('src'))||'';  // 원본이 올 때까지 썸네일
+        window.albumLoader.url(path).then(function(u){
+          if(items[idx]===a && lb.classList.contains('open')) lbImg.src=u;
+        },function(){});
+        // 다음 사진 미리 받기
+        var nx=items[(idx+1)%items.length];
+        if(nx && fullPath(nx)) window.albumLoader.url(fullPath(nx)).catch(function(){});
+      }else{
+        lbImg.src=a.getAttribute('href');
+      }
     }
     function stopPlay(){
       playing=false;
@@ -142,7 +156,7 @@ document.addEventListener('DOMContentLoaded',function(){
       lb.classList.add('open');
       document.body.style.overflow='hidden';
     }
-    function closeLb(){stopPlay();lb.classList.remove('open');lbImg.src='';document.body.style.overflow='';}
+    function closeLb(){stopPlay();lb.classList.remove('open');lbImg.removeAttribute('src');document.body.style.overflow='';}
     function prev(){idx=(idx-1+items.length)%items.length;render();}
     function next(){idx=(idx+1)%items.length;render();}
     grid.addEventListener('click',function(e){
@@ -217,7 +231,8 @@ document.addEventListener('DOMContentLoaded',function(){
       for(var i=0;i<total;i++){
         if(downloadCancelled) break;
         var a=thumbs[i];
-        var url=a.getAttribute('href');
+        var path=a.getAttribute('data-full');
+        var url=path||a.getAttribute('href');
         var ext=(url.split('.').pop()||'jpg').toLowerCase();
         var name;
         if(groupByEvent){
@@ -229,8 +244,12 @@ document.addEventListener('DOMContentLoaded',function(){
           name=String(counters._).padStart(2,'0')+'.'+ext;
         }
         try{
-          var resp=await fetch(url);
-          if(resp.ok){ zip.file(name, await resp.blob()); }
+          if(path && window.albumLoader){
+            zip.file(name, await window.albumLoader.blob(path));
+          }else{
+            var resp=await fetch(url);
+            if(resp.ok){ zip.file(name, await resp.blob()); }
+          }
         }catch(e){ /* 개별 사진 실패는 건너뛰고 계속 진행 */ }
         showProgress(i+1,total);
       }

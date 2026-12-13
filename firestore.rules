@@ -130,5 +130,21 @@ service cloud.firestore {
       allow list: if false;
       allow write: if isAdmin();
     }
+
+    // 교인 전용 앨범 사진을 푸는 열쇠 (사진은 저장소에 암호화되어 있음)
+    // 읽기: 관리자 페이지의 "앨범 공개 범위" 설정을 그대로 따름
+    //   관리자만 → 관리자 / 성도(승인된 회원) → 승인 회원·관리자 / 모두 → 누구나
+    // 쓰기: 화면에서는 아무도 못 함. 열쇠는 Firebase 콘솔에서만 넣고 바꿈.
+    function albumAccessIs(value) {
+      return exists(/databases/$(database)/documents/settings/general)
+             && get(/databases/$(database)/documents/settings/general).data.get('albumAccess', 'members') == value;
+    }
+    match /albumKeys/{id} {
+      allow get: if isAdmin()
+                 || albumAccessIs('all')
+                 || (!albumAccessIs('admin') && !albumAccessIs('all') && isApproved());
+      allow list: if false;
+      allow write: if false;
+    }
   }
 }

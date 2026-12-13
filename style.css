@@ -545,3 +545,7 @@ footer .copy{margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,
 .beta-closed-tag{display:inline-block;font-size:12px;font-weight:800;color:#8a5d10;background:#fbf0dd;border:1px solid #f0dcb3;border-radius:999px;padding:3px 12px;margin-bottom:10px;}
 .beta-closed p{font-size:15px;color:var(--ink);margin-top:8px;}
 .beta-closed .btn-full{display:block;margin-top:20px;text-decoration:none;}
+
+/* 교인 전용 앨범: 썸네일을 풀기 전에는 빈 칸(회색 배경)으로 보임 */
+.thumb img:not([src]){visibility:hidden;}
+.thumb.thumb-error{background:#e4dccb;}
