@@ -9,13 +9,9 @@
   var isIOS = /iPhone|iPod/.test(ua) || isIPad;
   var isAndroid = /Android/i.test(ua);
   var isMac = !isIOS && /Macintosh|Mac OS X/.test(ua);
-  var isWindows = /Windows/.test(ua);
   var isKakao = /KAKAOTALK/i.test(ua);
   var isInApp = isKakao || /NAVER\(inapp|Instagram|FBAN|FBAV|FB_IAB|Line\/|BAND\/|DaumApps|everytimeApp|; wv\)/i.test(ua);
-  var isSamsung = /SamsungBrowser/i.test(ua);
-  var isEdge = /Edg(e|A|iOS)?\//.test(ua);
   var isFirefox = /Firefox|FxiOS/.test(ua);
-  var isWhale = /Whale/.test(ua);
   var isIOSOtherBrowser = isIOS && /CriOS|EdgiOS|FxiOS|Whale/.test(ua);
   var isSafari = /Safari/.test(ua) && !/Chrome|Chromium|CriOS|EdgiOS|FxiOS|Edg|Whale|SamsungBrowser/.test(ua);
   var isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
